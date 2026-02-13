@@ -1,0 +1,55 @@
+# Cross-Modal Plasticity Experiment Configuration
+
+defaults:
+  - base
+  - _self_
+
+model:
+  name: "ViT-B/32"
+  embed_dim: 512
+  fusion_hidden_dim: 512
+  dropout: 0.1
+  text_injection_mode: "attention"
+  attention_temperature: 0.1
+
+training:
+  baseline_epochs: 30
+  recovery_epochs: 40
+  optimizer: "adamw"
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  scheduler: "cosine"
+  warmup_epochs: 1
+  max_grad_norm: 1.0
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.001
+
+analyze:
+  num_samples: 200
+  batch_size: 64
+
+interpretability:
+  enabled: true
+  run_for_all_lesions: true
+  max_samples: 2000
+  run_per_class: true
+  run_tsne: true
+  run_rsa: true
+  run_recovery_dynamics: true
+  run_text_proof: true
+
+lesion:
+  percentages: [0.25, 0.5, 0.75, 0.9]
+  strategy: "top_k"
+
+checkpoint:
+  baseline_path: null
+  head_importance_path: null
+
+paths:
+  output_dir: "${logging.output_dir}/unified_plasticity"
+  checkpoint_dir: "${logging.checkpoint_dir}/unified_plasticity"
+  results_dir: "${logging.results_dir}/unified_plasticity"
+
+experiment:
+  name: "unified_crossmodal_plasticity"

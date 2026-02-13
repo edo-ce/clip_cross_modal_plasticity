@@ -1,0 +1,26 @@
+# Base configuration for CLIP Cross-Modal Plasticity experiments
+
+model:
+  name: "ViT-B/32"
+  embed_dim: 512
+  num_heads: 12
+  num_layers: 12
+  freeze_clip: true
+
+data:
+  dataset: "caltech101"
+  data_dir: "./data"
+  batch_size: 128
+  num_workers: 0
+  pin_memory: true
+
+training:
+  seed: 42
+  device: "cuda"
+
+logging:
+  output_dir: "./outputs/${data.dataset}"
+  checkpoint_dir: "./checkpoints/${data.dataset}"
+  results_dir: "./results/${data.dataset}"
+  use_tensorboard: true
+  log_interval: 100

@@ -1,0 +1,63 @@
+# Visual Entailment Cross-Modal Plasticity Experiment Configuration
+
+defaults:
+  - base
+  - _self_
+
+seed: 42
+
+model:
+  name: "ViT-B/32"
+  embed_dim: 512
+  fusion_hidden_dim: 512
+  dropout: 0.1
+  num_labels: 3
+
+data:
+  dataset: "snli_ve"
+  data_dir: "./data"
+  image_dir: null
+  batch_size: 64
+  num_workers: 0
+  max_train_samples: null
+  max_val_samples: null
+  max_test_samples: null
+
+training:
+  baseline_epochs: 10
+  recovery_epochs: 15
+  optimizer: "adamw"
+  learning_rate: 0.0001
+  recovery_lr_factor: 0.1
+  weight_decay: 0.01
+  scheduler: "cosine"
+  warmup_epochs: 1
+  max_grad_norm: 1.0
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.001
+
+analyze:
+  num_samples: 500
+  batch_size: 64
+
+interpretability:
+  enabled: true
+  run_for_all_lesions: true
+  max_samples: 2000
+  run_recovery_dynamics: true
+
+lesion:
+  percentages: [0.25]
+  strategy: "top_k"
+
+checkpoint:
+  baseline_path: null
+  head_importance_path: null
+
+paths:
+  output_dir: "${logging.output_dir}/entailment_plasticity"
+  checkpoint_dir: "${logging.checkpoint_dir}/entailment_plasticity"
+  results_dir: "${logging.results_dir}/entailment_plasticity"
+
+experiment:
+  name: "entailment_crossmodal_plasticity"

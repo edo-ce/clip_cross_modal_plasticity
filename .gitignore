@@ -1,0 +1,9 @@
+venv/
+checkpoints/
+__pycache__/
+logs/
+outputs/
+results/
+/data/
+cluster_outputs/
+*.sh
